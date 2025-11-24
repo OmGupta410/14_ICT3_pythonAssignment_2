@@ -21,6 +21,164 @@ with open("sample.txt", "r") as f:
 
 
 
+#paper ----------------------
+import pandas as pd
+import matplotlib.pyplot as plt
+import os
+
+# --- STEP 1: CHANGE DIRECTORY ---
+# The exam asks to change directory. 
+# Uncomment the line below if you actually have this folder on your D: drive.
+# os.chdir(r"d:\internal exam folder")
+
+# --- STEP 2: LOAD THE DATASET ---
+# We load the csv file we just created
+df = pd.read_csv('Automobile_data.csv')
+
+print("--- 1. Displaying first 10 rows ---")
+print(df.head(10))
+
+print("\n--- 2. Displaying Data Types ---")
+print(df.dtypes)
+
+print("\n--- 3. Displaying Statistics ---")
+print(df.describe())
+
+# --- STEP 3: DATA CLEANING ---
+# The question asks to replace missing data (NaN) with the mean of the column.
+# It asks to do this for at least 5 columns.
+
+# List of columns that have numbers and might have missing values
+columns_to_clean = ['horsepower', 'price', 'city_mpg', 'highway_mpg', 'engine_size']
+
+print("\n--- 4. Cleaning Data (Replacing NaN with Mean) ---")
+
+for col in columns_to_clean:
+    # Calculate mean of the column
+    mean_val = df[col].mean()
+    
+    # Fill the missing empty spots with that mean
+    df[col] = df[col].fillna(mean_val)
+    
+    print(f"Cleaned column: {col} (Filled with mean: {mean_val:.2f})")
+
+# Check if data is clean (should have no NaN left in those columns)
+print("\nData after cleaning (checking first 5 rows):")
+print(df.head())
+
+# --- STEP 4: PLOTTING ---
+# 1. Histogram with 5 bins, red color
+# Title: Horse power histogram
+# Y: Number of vehicles
+# X: Horse power
+
+plt.figure(figsize=(8, 5)) # Set a nice size for the plot
+
+# Creating the histogram
+plt.hist(df['horsepower'], bins=5, color='red', edgecolor='black')
+
+# Adding the labels as requested
+plt.title("Horse power histogram")
+plt.xlabel("Horse power")
+plt.ylabel("Number of vehicles")
+
+# Show the plot
+plt.show()
+
+#paper2 ----------------
+class Product:
+    def __init__(self, product_id, name):
+        self.product_id = product_id
+        self.name = name
+        self.assigned_engineer = None  # Initially, no one is working on it
+
+class ManagementSystem:
+    def __init__(self):
+        # DATA STRUCTURE: A simple list to store all product objects
+        self.products = []
+
+    # --- REQUIREMENT 1: CRUD OPERATIONS ---
+
+    # CREATE (Add a product)
+    def add_product(self, product_id, name):
+        new_product = Product(product_id, name)
+        self.products.append(new_product)
+        print(f"[Success] Product '{name}' added.")
+
+    # READ (View all products)
+    def view_all_products(self):
+        print("\n--- Current Product List ---")
+        for p in self.products:
+            print(f"ID: {p.product_id} | Name: {p.name} | Assigned To: {p.assigned_engineer}")
+        print("----------------------------")
+
+    # UPDATE (Edit a product)
+    def update_product(self, product_id, new_name):
+        for p in self.products:
+            if p.product_id == product_id:
+                p.name = new_name
+                print(f"[Success] Product {product_id} updated to '{new_name}'.")
+                return
+        print("[Error] Product not found.")
+
+    # DELETE (Remove a product)
+    def delete_product(self, product_id):
+        for p in self.products:
+            if p.product_id == product_id:
+                self.products.remove(p)
+                print(f"[Success] Product {product_id} deleted.")
+                return
+        print("[Error] Product not found.")
+
+    # --- ASSIGNMENT OPERATION ---
+    
+    def assign_product(self, product_id, engineer_name):
+        for p in self.products:
+            if p.product_id == product_id:
+                p.assigned_engineer = engineer_name
+                print(f"[Assigned] Product '{p.name}' is now assigned to Engineer {engineer_name}.")
+                return
+        print("[Error] Product not found.")
+
+    # --- REQUIREMENT 2: DISPLAY PRODUCTS FOR AN ENGINEER ---
+
+    def show_engineer_work(self, engineer_name):
+        print(f"\n--- Work List for Engineer: {engineer_name} ---")
+        found = False
+        for p in self.products:
+            if p.assigned_engineer == engineer_name:
+                print(f"- {p.name} (ID: {p.product_id})")
+                found = True
+        
+        if not found:
+            print("No products assigned yet.")
+
+# ==========================================
+# DRIVER CODE (To demonstrate the program)
+# ==========================================
+
+# 1. Initialize the System
+admin = ManagementSystem()
+
+# 2. Perform CRUD
+admin.add_product(101, "Banking App")
+admin.add_product(102, "E-Commerce Website")
+admin.add_product(103, "Old Legacy System")
+
+# 3. Update and Delete
+admin.update_product(101, "Super Banking App") # Editing project
+admin.delete_product(103)                      # Deleting project
+
+# 4. Assign Products (Admin assigning to Product Manager/Engineer)
+admin.assign_product(101, "Om Gupta")
+admin.assign_product(102, "Om Gupta")
+
+# 5. Show final results
+admin.view_all_products()
+
+# 6. Specific Requirement: Show products assigned to specific engineer
+admin.show_engineer_work("Om Gupta")
+#------------------------------------------
 
 import json
 
